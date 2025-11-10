@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.kksapp/menu.application.title" opened="true">
+        <item view="User.list" title="msg://com.company.kksapp.view.user/UserListView.title"/>
+        <item view="Coordinates.list" title="msg://com.company.kksapp.view.coordinates/coordinatesListView.title"/>
+        <item view="WS.list" title="msg://com.company.kksapp.view.ws/WSListView.title"/>
+        <item view="Signal_.list" title="msg://com.company.kksapp.view.signal/signalListView.title"/>
+        <item view="Element_.list" title="msg://com.company.kksapp.view.element/elementListView.title"/>
+        <item view="VF.list" title="msg://com.company.kksapp.view.vf/VFListView.title"/>
+        <item view="KksWF.list" title="msg://com.company.kksapp.view.kkswf/kksWFListView.title"/>
+    </menu>
+
+</menu-config>

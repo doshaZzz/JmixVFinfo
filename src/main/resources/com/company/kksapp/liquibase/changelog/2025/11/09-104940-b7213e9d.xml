@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="KKSapp">
+        <dropForeignKeyConstraint baseTableName="GROUPE_ELEMENT_ELEMENT_LINK" constraintName="FK_GROELEELE_ON_ELEMENT"/>
+    </changeSet>
+    <changeSet id="2" author="KKSapp">
+        <dropForeignKeyConstraint baseTableName="GROUPE_ELEMENT_ELEMENT_LINK"
+                                  constraintName="FK_GROELEELE_ON_GROUPE_ELEMENT"/>
+    </changeSet>
+    <changeSet id="3" author="KKSapp">
+        <dropForeignKeyConstraint baseTableName="GROUPE_ELEMENT_VF_LINK"
+                                  constraintName="FK_GROELEVF_ON_GROUPE_ELEMENT"/>
+    </changeSet>
+    <changeSet id="4" author="KKSapp">
+        <dropForeignKeyConstraint baseTableName="GROUPE_ELEMENT_VF_LINK" constraintName="FK_GROELEVF_ON_V_F"/>
+    </changeSet>
+    <changeSet id="5" author="KKSapp">
+        <addColumn tableName="ELEMENT_">
+            <column name="V_F_ID" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="6" author="KKSapp">
+        <createIndex indexName="IDX_ELEMENT__V_F" tableName="ELEMENT_">
+            <column name="V_F_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="V_F_ID" baseTableName="ELEMENT_" constraintName="FK_ELEMENT__ON_V_F"
+                                 referencedColumnNames="ID" referencedTableName="VF"/>
+    </changeSet>
+    <changeSet id="7" author="KKSapp">
+        <dropTable cascadeConstraints="true" tableName="GROUPE_ELEMENT"/>
+    </changeSet>
+    <changeSet id="8" author="KKSapp">
+        <dropTable cascadeConstraints="true" tableName="GROUPE_ELEMENT_ELEMENT_LINK"/>
+    </changeSet>
+    <changeSet id="9" author="KKSapp">
+        <dropTable cascadeConstraints="true" tableName="GROUPE_ELEMENT_VF_LINK"/>
+    </changeSet>
+</databaseChangeLog>

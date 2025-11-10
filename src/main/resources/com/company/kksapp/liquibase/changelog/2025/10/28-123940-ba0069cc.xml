@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="KKSapp">
+        <createTable tableName="COORDINATES">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_COORDINATES"/>
+            </column>
+            <column name="X" type="FLOAT"/>
+            <column name="Y" type="FLOAT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="KKSapp">
+        <createTable tableName="ELEMENT_">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_ELEMENT_"/>
+            </column>
+            <column name="TYPE_EQ" type="VARCHAR(255)"/>
+            <column name="SIGNAL_ID" type="UUID"/>
+            <column name="COORDINATE_ID" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="KKSapp">
+        <createTable tableName="GROUPE_ELEMENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPE_ELEMENT"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="KKSapp">
+        <createTable tableName="GROUPE_ELEMENT_ELEMENT_LINK">
+            <column name="ELEMENT_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPE_ELEMENT_ELEMENT_LINK"/>
+            </column>
+            <column name="GROUPE_ELEMENT_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPE_ELEMENT_ELEMENT_LINK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="KKSapp">
+        <createTable tableName="GROUPE_ELEMENT_VF_LINK">
+            <column name="GROUPE_ELEMENT_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPE_ELEMENT_VF_LINK"/>
+            </column>
+            <column name="V_F_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPE_ELEMENT_VF_LINK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="KKSapp">
+        <createTable tableName="KKS_WF">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_KKS_WF"/>
+            </column>
+            <column name="KKS_WS" type="VARCHAR(255)"/>
+            <column name="AGR_CODE" type="VARCHAR(255)"/>
+            <column name="LVL" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="7" author="KKSapp">
+        <createTable tableName="SIGNAL_">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_SIGNAL_"/>
+            </column>
+            <column name="TYPE_SIGNAL" type="VARCHAR(255)"/>
+            <column name="GATE" type="INT"/>
+            <column name="PRIORITY_GROUPE" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="8" author="KKSapp">
+        <createTable tableName="VF_WS_LINK">
+            <column name="V_F_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_VF_WS_LINK"/>
+            </column>
+            <column name="W_S_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_VF_WS_LINK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="9" author="KKSapp">
+        <createTable tableName="WS">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_WS"/>
+            </column>
+            <column name="KKS_WS" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="10" author="KKSapp">
+        <addColumn tableName="VF">
+            <column name="KKS_VF_ID" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="11" author="KKSapp">
+        <createIndex indexName="IDX_ELEMENT__COORDINATE" tableName="ELEMENT_">
+            <column name="COORDINATE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="COORDINATE_ID" baseTableName="ELEMENT_"
+                                 constraintName="FK_ELEMENT__ON_COORDINATE" referencedColumnNames="ID"
+                                 referencedTableName="COORDINATES"/>
+    </changeSet>
+    <changeSet id="12" author="KKSapp">
+        <createIndex indexName="IDX_ELEMENT__SIGNAL" tableName="ELEMENT_">
+            <column name="SIGNAL_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="SIGNAL_ID" baseTableName="ELEMENT_"
+                                 constraintName="FK_ELEMENT__ON_SIGNAL" referencedColumnNames="ID"
+                                 referencedTableName="SIGNAL_"/>
+    </changeSet>
+    <changeSet id="13" author="KKSapp">
+        <createIndex indexName="IDX_VF_KKS_VF" tableName="VF">
+            <column name="KKS_VF_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="KKS_VF_ID" baseTableName="VF" constraintName="FK_VF_ON_KKS_VF"
+                                 referencedColumnNames="ID" referencedTableName="KKS_WF"/>
+    </changeSet>
+    <changeSet id="14" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="ELEMENT_ID" baseTableName="GROUPE_ELEMENT_ELEMENT_LINK"
+                                 constraintName="FK_GROELEELE_ON_ELEMENT" referencedColumnNames="ID"
+                                 referencedTableName="ELEMENT_"/>
+    </changeSet>
+    <changeSet id="15" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="GROUPE_ELEMENT_ID" baseTableName="GROUPE_ELEMENT_ELEMENT_LINK"
+                                 constraintName="FK_GROELEELE_ON_GROUPE_ELEMENT" referencedColumnNames="ID"
+                                 referencedTableName="GROUPE_ELEMENT"/>
+    </changeSet>
+    <changeSet id="16" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="GROUPE_ELEMENT_ID" baseTableName="GROUPE_ELEMENT_VF_LINK"
+                                 constraintName="FK_GROELEVF_ON_GROUPE_ELEMENT" referencedColumnNames="ID"
+                                 referencedTableName="GROUPE_ELEMENT"/>
+    </changeSet>
+    <changeSet id="17" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="V_F_ID" baseTableName="GROUPE_ELEMENT_VF_LINK"
+                                 constraintName="FK_GROELEVF_ON_V_F" referencedColumnNames="ID"
+                                 referencedTableName="VF"/>
+    </changeSet>
+    <changeSet id="18" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="V_F_ID" baseTableName="VF_WS_LINK" constraintName="FK_VFWS_ON_V_F"
+                                 referencedColumnNames="ID" referencedTableName="VF"/>
+    </changeSet>
+    <changeSet id="19" author="KKSapp">
+        <addForeignKeyConstraint baseColumnNames="W_S_ID" baseTableName="VF_WS_LINK" constraintName="FK_VFWS_ON_W_S"
+                                 referencedColumnNames="ID" referencedTableName="WS"/>
+    </changeSet>
+    <changeSet id="20" author="KKSapp">
+        <dropTable cascadeConstraints="true" tableName="TEST"/>
+    </changeSet>
+    <changeSet id="21" author="KKSapp">
+        <dropColumn columnName="GROUPE_EQ" tableName="VF"/>
+
+        <dropColumn columnName="KKS_VF" tableName="VF"/>
+
+        <dropColumn columnName="WS" tableName="VF"/>
+    </changeSet>
+</databaseChangeLog>

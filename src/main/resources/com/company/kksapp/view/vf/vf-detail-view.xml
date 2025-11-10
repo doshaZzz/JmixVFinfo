@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://VFDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="vFDc"
+                  class="com.company.kksapp.entity.VF">
+            <fetchPlan extends="_base">
+                <property name="element" fetchPlan="_base"/>
+                <property name="kksVF" fetchPlan="_base"/>
+                <property name="ws" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="vFDl"/>
+            <collection id="wsDc" property="ws"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="vFDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <entityPicker id="kksVFField" property="kksVF">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+        </formLayout>
+        <textArea id="xmlTextArea"
+                  label="XML"
+                  rows="20"
+                  width="100%"
+                  readOnly="true"/>
+        <h4 text="msg://com.company.kksapp.entity/VF.ws"/>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button action="wsDataGrid.add"/>
+            <button action="wsDataGrid.exclude"/>
+        </hbox>
+        <dataGrid id="wsDataGrid" dataContainer="wsDc" width="100%" minHeight="20em">
+            <actions>
+                <action id="add" type="list_add"/>
+                <action id="exclude" type="list_exclude"/>
+            </actions>
+            <columns>
+                <column property="kksWS"/>
+            </columns>
+        </dataGrid>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
